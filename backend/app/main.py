@@ -1,17 +1,23 @@
 from fastapi import FastAPI
-from app.routes import router
 
 app = FastAPI(
     title="FactFlow API",
-    description="AI-powered Fact Checking API",
+    description="Backend API for FactFlow",
     version="1.0.0"
 )
-
-app.include_router(router)
 
 
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to FactFlow API"
-    } 
+        "project": "FactFlow",
+        "status": "Running",
+        "version": "1.0.0"
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "Healthy"
+    }
